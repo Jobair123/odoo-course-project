@@ -1,0 +1,72 @@
+<odoo>
+    <record id="action_inventory_imported" model="ir.actions.act_window">
+        <field name="name">Imported Inventories</field>
+        <field name="res_model">inventory.imported</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_inventory_import"
+              name="Imported Inventories"
+              parent="stock.menu_stock_root"
+              action="action_inventory_imported"
+              sequence="10"/>
+
+    <record id="view_inventory_imported_list" model="ir.ui.view">
+        <field name="name">inventory.imported.list</field>
+        <field name="model">inventory.imported</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="title"/>
+                <field name="inventory_id"/>
+                <field name="token"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_inventory_imported_form" model="ir.ui.view">
+        <field name="name">inventory.imported.form</field>
+        <field name="model">inventory.imported</field>
+        <field name="arch" type="xml">
+            <form string="Imported Inventory">
+                <header>
+                    <button name="import_from_api"
+                            type="object"
+                            string="Import from API"
+                            class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="title"/>
+                            <field name="inventory_id"/>
+                        </group>
+                        <group>
+                            <field name="token"/>
+                            <field name="stats_json"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Fields" name="fields_page">
+                            <field name="field_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="type"/>
+                                    <field name="aggregated"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Trends" name="trends_page">
+                            <field name="trend_ids">
+                                <list editable="bottom">
+                                    <field name="date"/>
+                                    <field name="count"/>
+                                    <field name="avg_price"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
